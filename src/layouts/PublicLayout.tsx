@@ -6,12 +6,12 @@ import { INTAKE_COPY } from "@/constants";
 
 export const PublicLayout = () => (
   <div className="flex min-h-screen flex-col">
-    <header className="border-b border-gray-200 bg-white">
+    <header className="border-b border-line bg-surface">
       <div className="mx-auto flex h-16 max-w-4xl items-center gap-3 px-5">
         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-accent-gold">
           <GraduationCap className="h-5 w-5" />
         </span>
-        <span className="text-base font-bold tracking-tight text-brand">{INTAKE_COPY.brand}</span>
+        <span className="text-base font-bold tracking-tight text-brand-2">{INTAKE_COPY.brand}</span>
       </div>
     </header>
 
@@ -21,7 +21,7 @@ export const PublicLayout = () => (
       </Suspense>
     </main>
 
-    <footer className="border-t border-gray-200 bg-white py-6 text-center text-xs text-gray-500">
+    <footer className="border-t border-line bg-surface py-6 text-center text-xs text-muted">
       &copy; {new Date().getFullYear()} {INTAKE_COPY.brand}. All Rights Reserved.
     </footer>
   </div>

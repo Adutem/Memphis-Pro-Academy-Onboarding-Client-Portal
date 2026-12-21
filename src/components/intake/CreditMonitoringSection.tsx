@@ -6,7 +6,7 @@ import { FormSection } from "./FormSection";
 
 export const CreditMonitoringSection = ({ validation }: { validation: FormikValidation }) => (
   <div className="space-y-5">
-    <div className="space-y-4 rounded-2xl border border-brand/15 bg-brand-soft p-5 text-sm leading-relaxed text-gray-700">
+    <div className="space-y-4 rounded-2xl border border-brand-2/30 bg-brand/10 p-5 text-sm leading-relaxed text-muted">
       <p>{INTAKE_COPY.creditReportNotice}</p>
       {config.creditReportUrl && (
         <Button asChild variant="accent" size="sm">
@@ -56,8 +56,8 @@ export const CreditMonitoringSection = ({ validation }: { validation: FormikVali
       />
     </FormSection>
 
-    <p className="flex items-start gap-2 text-xs text-gray-500">
-      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+    <p className="flex items-start gap-2 text-xs text-muted">
+      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-2" />
       Your details are sent over an encrypted connection and used only to process your file.
     </p>
   </div>

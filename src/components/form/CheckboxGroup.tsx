@@ -44,8 +44,8 @@ export const CheckboxGroup = ({
             key={option.value}
             htmlFor={id}
             className={cn(
-              "flex min-w-36 cursor-pointer items-center gap-3 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-gray-800 transition-all hover:border-gray-400",
-              checked ? "border-brand bg-brand-soft" : error ? "border-red-400" : "border-gray-300",
+              "flex min-w-36 cursor-pointer items-center gap-3 rounded-xl border bg-surface px-4 py-3 text-sm font-medium text-ink transition-all hover:border-[#55557a]",
+              checked ? "border-brand bg-brand/15" : error ? "border-danger" : "border-line",
               disabled && "pointer-events-none opacity-60",
             )}
           >
@@ -56,7 +56,7 @@ export const CheckboxGroup = ({
               checked={checked}
               disabled={disabled}
               onCheckedChange={(state) => toggle(option.value, state === true)}
-              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-400 bg-white outline-hidden transition-colors focus-visible:ring-4 focus-visible:ring-brand/25 data-[state=checked]:border-brand data-[state=checked]:bg-brand"
+              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#55557a] bg-surface outline-hidden transition-colors focus-visible:ring-4 focus-visible:ring-brand/25 data-[state=checked]:border-brand data-[state=checked]:bg-brand"
             >
               <Checkbox.Indicator>
                 <Check className="h-3.5 w-3.5 text-white" strokeWidth={3} />

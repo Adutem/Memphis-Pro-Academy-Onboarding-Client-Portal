@@ -53,7 +53,7 @@ export const PasswordInput = ({
         type="button"
         onClick={() => setVisible((prev) => !prev)}
         aria-label={visible ? "Hide value" : "Show value"}
-        className="cursor-pointer rounded-md p-1 text-gray-400 transition-colors hover:text-gray-700"
+        className="cursor-pointer rounded-md p-1 text-muted transition-colors hover:text-ink"
       >
         {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
       </button>

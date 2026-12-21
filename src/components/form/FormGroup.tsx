@@ -130,15 +130,15 @@ export const FormGroup = ({
   return (
     <div className={cn("flex flex-col gap-2", containerClassName)}>
       {groupLabel && (
-        <label htmlFor={name} className="text-sm font-semibold text-gray-800">
+        <label htmlFor={name} className="text-sm font-semibold text-ink">
           {groupLabel}
-          {required && <span className="ml-0.5 text-red-500">*</span>}
+          {required && <span className="ml-0.5 text-danger">*</span>}
         </label>
       )}
       {renderControl()}
-      {hint && type !== "file" && <p className="text-xs text-gray-500">{hint}</p>}
+      {hint && type !== "file" && <p className="text-xs text-muted">{hint}</p>}
       {errorMessage && (
-        <p role="alert" className="flex items-center gap-1.5 text-xs font-medium text-red-600">
+        <p role="alert" className="flex items-center gap-1.5 text-xs font-medium text-danger">
           <CircleAlert className="h-3.5 w-3.5 shrink-0" />
           {errorMessage}
         </p>

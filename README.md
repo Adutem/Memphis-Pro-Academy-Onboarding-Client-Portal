@@ -3,7 +3,7 @@
 Client intake form built with Vite, React, TypeScript, Tailwind v4 and Formik/Yup. It submits multipart form data to the backend, which emails it to the team.
 
 ```bash
-cp .env.example .env   # VITE_API_URL, optional VITE_INTAKE_VIDEO_URL and VITE_CREDIT_REPORT_URL
+cp .env.example .env   # VITE_API_URL, optional VITE_CREDIT_REPORT_URL
 yarn && yarn dev
 ```
 

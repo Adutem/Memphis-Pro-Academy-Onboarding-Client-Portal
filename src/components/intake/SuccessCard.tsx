@@ -10,9 +10,9 @@ export const SuccessCard = ({ onReset }: { onReset: () => void }) => (
     transition={{ duration: 0.4 }}
     className="flex flex-col items-center gap-4 py-10 text-center"
   >
-    <CheckCircle2 className="h-14 w-14 text-emerald-500" />
-    <h2 className="text-2xl font-bold text-brand">{INTAKE_COPY.successTitle}</h2>
-    <p className="max-w-md text-sm leading-relaxed text-gray-600">{INTAKE_COPY.successMessage}</p>
+    <CheckCircle2 className="h-14 w-14 text-emerald-400" />
+    <h2 className="text-2xl font-bold text-brand-2">{INTAKE_COPY.successTitle}</h2>
+    <p className="max-w-md text-sm leading-relaxed text-muted">{INTAKE_COPY.successMessage}</p>
     <Button variant="outline" onClick={onReset}>
       Submit another form
     </Button>

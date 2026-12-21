@@ -55,14 +55,14 @@ export const FileInput = ({ name, value, onChange, onBlur, hint, error = false, 
         onDragLeave={() => setDragging(false)}
         onDrop={handleDrop}
         className={cn(
-          "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed bg-white px-4 py-8 text-center transition-all hover:border-brand hover:bg-brand-soft/60",
-          dragging ? "border-brand bg-brand-soft" : error ? "border-red-400" : "border-gray-300",
+          "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed bg-field px-4 py-8 text-center transition-all hover:border-brand-2 hover:bg-brand/10",
+          dragging ? "border-brand-2 bg-brand/15" : error ? "border-danger" : "border-line",
           disabled && "pointer-events-none opacity-60",
         )}
       >
-        <UploadCloud className="h-7 w-7 text-brand" />
-        <span className="text-sm font-semibold text-gray-800">Click to upload or drag and drop</span>
-        {hint && <span className="text-xs text-gray-500">{hint}</span>}
+        <UploadCloud className="h-7 w-7 text-brand-2" />
+        <span className="text-sm font-semibold text-ink">Click to upload or drag and drop</span>
+        {hint && <span className="text-xs text-muted">{hint}</span>}
         <input
           ref={inputRef}
           id={name}
@@ -83,16 +83,16 @@ export const FileInput = ({ name, value, onChange, onBlur, hint, error = false, 
             return (
               <li
                 key={`${file.name}-${file.size}-${file.lastModified}`}
-                className="flex items-center gap-3 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2"
+                className="flex items-center gap-3 rounded-lg border border-line bg-field px-3 py-2"
               >
-                <Icon className="h-4 w-4 shrink-0 text-brand" />
-                <span className="min-w-0 flex-1 truncate text-sm text-gray-800">{file.name}</span>
-                <span className="shrink-0 text-xs text-gray-500">{formatFileSize(file.size)}</span>
+                <Icon className="h-4 w-4 shrink-0 text-brand-2" />
+                <span className="min-w-0 flex-1 truncate text-sm text-ink">{file.name}</span>
+                <span className="shrink-0 text-xs text-muted">{formatFileSize(file.size)}</span>
                 <button
                   type="button"
                   onClick={() => removeFile(index)}
                   aria-label={`Remove ${file.name}`}
-                  className="cursor-pointer rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-200 hover:text-gray-700"
+                  className="cursor-pointer rounded-md p-1 text-muted transition-colors hover:bg-field hover:text-muted"
                 >
                   <X className="h-4 w-4" />
                 </button>

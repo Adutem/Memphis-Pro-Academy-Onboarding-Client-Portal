@@ -30,8 +30,6 @@ export const INTAKE_COPY = {
     "Complete the intake form below so we can process your file and begin building your dispute package.",
     "Have your documents ready before you begin.",
   ],
-  videoIntro:
-    "Watch the video below to learn why we need specific details and documents from you, and how the information you provide helps us prepare your dispute package accurately.",
   creditReportNotice:
     "Before submitting this form, please pull your full 3-bureau credit report using one of the trusted options below and provide your login details so we can review your report accurately.",
   creditReportCta: "Get Your 3-Bureau Credit Report",

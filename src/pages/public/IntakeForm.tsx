@@ -3,12 +3,10 @@ import {
   CreditMonitoringSection,
   DocumentsSection,
   IntakeIntro,
-  IntroVideo,
   PersonalInfoSection,
   ServicesSection,
   SuccessCard,
 } from "@/components/intake";
-import { config } from "@/config";
 import { useIntakeForm } from "@/hooks";
 
 export default function IntakeForm() {
@@ -19,17 +17,16 @@ export default function IntakeForm() {
       <IntakeIntro />
 
       {submitted ? (
-        <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10">
+        <div className="rounded-3xl border border-line bg-surface p-6 shadow-2xl shadow-black/40 sm:p-10">
           <SuccessCard onReset={startAnother} />
         </div>
       ) : (
         <>
-          {config.intakeVideoUrl && <IntroVideo url={config.intakeVideoUrl} />}
 
           <form
             onSubmit={validation.handleSubmit}
             noValidate
-            className="space-y-10 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10"
+            className="space-y-10 rounded-3xl border border-line bg-surface p-6 shadow-2xl shadow-black/40 sm:p-10"
           >
             <PersonalInfoSection validation={validation} />
             <CreditMonitoringSection validation={validation} />

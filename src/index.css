@@ -7,27 +7,52 @@
 
   /* Brand: swap these to rebrand the whole page */
   --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
   --color-brand-foreground: var(--brand-foreground);
-  --color-brand-soft: var(--brand-soft);
   --color-accent-gold: var(--accent-gold);
+
+  /* Dark surfaces */
   --color-app-bg: var(--app-bg);
+  --color-surface: var(--surface);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
 }
 
 :root {
-  --brand: #0f2a4a;
+  --brand: #5b5bf0; /* indigo */
+  --brand-2: #a35cf5; /* purple */
   --brand-foreground: #ffffff;
-  --brand-soft: #eef3f9;
-  --accent-gold: #c8a24a;
-  --app-bg: #f5f6f8;
+  --accent-gold: #d9a93f;
+  --app-bg: #07070d;
+  --surface: #11111b;
+  --field: #181824;
+  --line: #2b2b40;
+  --ink: #f3f3f8;
+  --muted: #9a9ab2;
+  --danger: #f87171;
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
 }
 
 @layer base {
   html {
     @apply font-sans;
-    color-scheme: light;
+    color-scheme: dark;
   }
   body {
-    @apply bg-app-bg text-gray-900 antialiased;
+    @apply bg-app-bg text-ink antialiased;
+    background-image:
+      radial-gradient(60rem 40rem at 90% -10%, rgb(99 102 241 / 0.24), transparent 60%),
+      radial-gradient(50rem 40rem at -10% 60%, rgb(139 92 246 / 0.14), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgb(163 92 245 / 0.45);
   }
 }
 
@@ -39,33 +64,56 @@
   width: 100% !important;
   height: 3rem !important;
   border-radius: 0.75rem !important;
-  border: 1px solid #d1d5db !important;
+  border: 1px solid var(--line) !important;
   font-size: 0.875rem !important;
   font-family: inherit !important;
-  background: #fff !important;
+  color: var(--ink) !important;
+  background: var(--field) !important;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .phone-field .form-control:hover {
-  border-color: #9ca3af !important;
+  border-color: #44445f !important;
 }
 .phone-field .form-control:focus {
-  border-color: var(--brand) !important;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 15%, transparent) !important;
+  border-color: var(--brand-2) !important;
+  box-shadow: 0 0 0 4px rgb(163 92 245 / 0.2) !important;
 }
 .phone-field .flag-dropdown {
-  border: 1px solid #d1d5db !important;
+  border: 1px solid var(--line) !important;
   border-radius: 0.75rem 0 0 0.75rem !important;
-  background: #f9fafb !important;
+  background: var(--field) !important;
 }
 .phone-field .flag-dropdown.open,
-.phone-field .selected-flag.open {
+.phone-field .selected-flag.open,
+.phone-field .selected-flag:hover,
+.phone-field .selected-flag:focus {
   border-radius: 0.75rem 0 0 0.75rem !important;
+  background: #20202f !important;
 }
 .phone-field--invalid .form-control,
 .phone-field--invalid .flag-dropdown {
-  border-color: #f87171 !important;
+  border-color: var(--danger) !important;
 }
 .phone-field .country-list {
   border-radius: 0.75rem !important;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.12) !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5) !important;
+}
+.phone-field .country-list .country:hover,
+.phone-field .country-list .country.highlight {
+  background: #20202f !important;
+}
+.phone-field .country-list .search {
+  background: var(--surface) !important;
+}
+.phone-field .country-list .search-box {
+  background: var(--field) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0.5rem !important;
+}
+.phone-field .country-list .dial-code {
+  color: var(--muted) !important;
 }
