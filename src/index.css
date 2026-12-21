@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+
+@theme inline {
+  --font-sans: "Inter Variable", sans-serif;
+
+  /* Brand: swap these to rebrand the whole page */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent-gold: var(--accent-gold);
+  --color-app-bg: var(--app-bg);
+}
+
+:root {
+  --brand: #0f2a4a;
+  --brand-foreground: #ffffff;
+  --brand-soft: #eef3f9;
+  --accent-gold: #c8a24a;
+  --app-bg: #f5f6f8;
+}
+
+@layer base {
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  body {
+    @apply bg-app-bg text-gray-900 antialiased;
+  }
+}
+
+/* react-phone-input-2, restyled to match the other fields */
+.phone-field {
+  width: 100%;
+}
+.phone-field .form-control {
+  width: 100% !important;
+  height: 3rem !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid #d1d5db !important;
+  font-size: 0.875rem !important;
+  font-family: inherit !important;
+  background: #fff !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.phone-field .form-control:hover {
+  border-color: #9ca3af !important;
+}
+.phone-field .form-control:focus {
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 15%, transparent) !important;
+}
+.phone-field .flag-dropdown {
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.75rem 0 0 0.75rem !important;
+  background: #f9fafb !important;
+}
+.phone-field .flag-dropdown.open,
+.phone-field .selected-flag.open {
+  border-radius: 0.75rem 0 0 0.75rem !important;
+}
+.phone-field--invalid .form-control,
+.phone-field--invalid .flag-dropdown {
+  border-color: #f87171 !important;
+}
+.phone-field .country-list {
+  border-radius: 0.75rem !important;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.12) !important;
+}
