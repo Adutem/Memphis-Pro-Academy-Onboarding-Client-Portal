@@ -40,4 +40,9 @@ export const INTAKE_COPY = {
   successTitle: "Thank you, we received your file.",
   successMessage:
     "Your intake form was submitted successfully. Our team will review your information and reach out to you shortly.",
+  nextSteps: [
+    "We review your information and documents.",
+    "A team member contacts you with the next steps.",
+    "We begin building your custom plan.",
+  ],
 } as const;

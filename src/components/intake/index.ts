@@ -5,4 +5,3 @@ export * from "./Hero";
 export * from "./IntakeIntro";
 export * from "./PersonalInfoSection";
 export * from "./ServicesSection";
-export * from "./SuccessCard";

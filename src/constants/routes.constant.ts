@@ -6,7 +6,9 @@ export type PublicRouteType = {
 };
 
 export const DEFAULT_PATH = "/intake-form";
+export const THANK_YOU_PATH = "/thank-you";
 
 export const publicPages: PublicRouteType[] = [
-  { path: "/intake-form", Element: lazy(() => import("@/pages/public/IntakeForm")) },
+  { path: DEFAULT_PATH, Element: lazy(() => import("@/pages/public/IntakeForm")) },
+  { path: THANK_YOU_PATH, Element: lazy(() => import("@/pages/public/ThankYou")) },
 ];
