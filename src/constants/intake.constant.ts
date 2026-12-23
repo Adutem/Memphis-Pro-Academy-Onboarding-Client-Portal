@@ -24,6 +24,10 @@ export type IntakeDocumentField = keyof typeof INTAKE_DOCUMENT_FIELDS;
 /** Page copy lives here so it can be edited without touching components. */
 export const INTAKE_COPY = {
   brand: "Memphis Pro Academy",
+  heroText:
+    "From homeownership to entrepreneurship, Memphis Pro Academy provides personalized financial education, strategic guidance, and readiness planning to help you move forward with clarity and confidence.",
+  heroPoints: ["Financial Strategy", "Homebuyer Readiness", "Business Readiness", "Credit Education", "Financial Education"],
+  heroTagline: "Empowering your next move",
   eyebrow: "Intake Form",
   title: "Start your file.",
   intro: [
