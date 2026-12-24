@@ -10,8 +10,10 @@ import { cn } from "@/lib/utils";
 export const Hero = () => (
   <section className="relative isolate overflow-hidden border-b border-line/60">
     {/* Background photo, faded to the page color on the left so the text stays readable */}
-    <img src={heroImage} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]" />
-    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-app-bg via-app-bg/75 to-app-bg/10 lg:via-app-bg/55" />
+    <img src={heroImage} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-right lg:object-[70%_center]" />
+    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-app-bg/90 via-app-bg/45 to-transparent lg:from-app-bg lg:via-app-bg/55 lg:to-app-bg/10" />
+    {/* Mobile only: the text runs over the lights, so darken from the headline down to the buttons */}
+    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-30% via-app-bg/65 via-55% to-app-bg/85 lg:hidden" />
     <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-linear-to-t from-app-bg to-transparent" />
 
     <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-[1.05fr_1fr] lg:py-20">

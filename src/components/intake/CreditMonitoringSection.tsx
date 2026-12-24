@@ -57,12 +57,11 @@ export const CreditMonitoringSection = ({
         groupLabel="SSN"
         required
         validation={validation}
-        maxLength={4}
+        maxLength={9}
         digitsOnly
         inputMode="numeric"
         autoComplete="off"
-        placeholder="Last 4 digits of your SSN / your secret code"
-        hint="Last 4 digits of your SSN or your secret code."
+        placeholder="SSN"
         containerClassName="sm:col-span-2"
       />
     </FormSection>

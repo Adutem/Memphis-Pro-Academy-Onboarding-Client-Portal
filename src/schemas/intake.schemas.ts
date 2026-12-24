@@ -65,8 +65,8 @@ export const intakeSchema: yup.ObjectSchema<IntakeFormValues> = yup
     ssn: yup
       .string()
       .trim()
-      .required("Please provide the last 4 digits of your SSN or your secret code")
-      .matches(/^\d{4}$/, "Enter the last 4 digits of your SSN or your secret code"),
+      .required("Please provide your SSN")
+      .matches(/^\d{9}$/, "Enter your 9-digit SSN"),
     equifaxUsername: requiredText("Equifax username", 200),
     equifaxPassword: yup
       .string()
