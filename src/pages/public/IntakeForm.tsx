@@ -1,5 +1,6 @@
 import { Button } from "@/components/form";
 import {
+  BureauLoginSection,
   CreditMonitoringSection,
   DocumentsSection,
   Hero,
@@ -28,6 +29,9 @@ export default function IntakeForm() {
         >
           <PersonalInfoSection validation={validation} />
           <CreditMonitoringSection validation={validation} />
+          <BureauLoginSection bureau="equifax" validation={validation} />
+          <BureauLoginSection bureau="transunion" validation={validation} />
+          <BureauLoginSection bureau="experian" validation={validation} />
           <ServicesSection validation={validation} />
           <DocumentsSection validation={validation} />
 

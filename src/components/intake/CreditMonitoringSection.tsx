@@ -61,7 +61,8 @@ export const CreditMonitoringSection = ({
         digitsOnly
         inputMode="numeric"
         autoComplete="off"
-        hint="Last 4 digits of your SSN."
+        placeholder="Last 4 digits of your SSN / your secret code"
+        hint="Last 4 digits of your SSN or your secret code."
         containerClassName="sm:col-span-2"
       />
     </FormSection>

@@ -21,6 +21,42 @@ export const INTAKE_DOCUMENT_FIELDS = {
 
 export type IntakeDocumentField = keyof typeof INTAKE_DOCUMENT_FIELDS;
 
+/** Bureau sites the client signs in to. Each one gets its own login section in the form. */
+export const BUREAU_LOGINS = {
+  equifax: {
+    title: "Equifax login",
+    name: "Equifax",
+    url: "https://my.equifax.com",
+    linkLabel: "Open my.equifax.com",
+    notice:
+      "Sign in to your Equifax account at my.equifax.com and provide your login details so we can review your Equifax report.",
+    usernameField: "equifaxUsername",
+    passwordField: "equifaxPassword",
+  },
+  transunion: {
+    title: "TransUnion login",
+    name: "TransUnion",
+    url: "https://service.transunion.com",
+    linkLabel: "Open service.transunion.com",
+    notice:
+      "Sign in to your TransUnion account at service.transunion.com and provide your login details so we can review your TransUnion report.",
+    usernameField: "transunionUsername",
+    passwordField: "transunionPassword",
+  },
+  experian: {
+    title: "Experian login",
+    name: "Experian",
+    url: "https://www.experian.com",
+    linkLabel: "Open experian.com",
+    notice:
+      "Sign in to your Experian account at experian.com and provide your login details so we can review your Experian report.",
+    usernameField: "experianUsername",
+    passwordField: "experianPassword",
+  },
+} as const;
+
+export type BureauKey = keyof typeof BUREAU_LOGINS;
+
 /** Page copy lives here so it can be edited without touching components. */
 export const INTAKE_COPY = {
   brand: "Memphis Pro Academy",

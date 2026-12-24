@@ -65,8 +65,23 @@ export const intakeSchema: yup.ObjectSchema<IntakeFormValues> = yup
     ssn: yup
       .string()
       .trim()
-      .required("Please provide the last 4 digits of your SSN")
-      .matches(/^\d{4}$/, "Enter the last 4 digits of your SSN"),
+      .required("Please provide the last 4 digits of your SSN or your secret code")
+      .matches(/^\d{4}$/, "Enter the last 4 digits of your SSN or your secret code"),
+    equifaxUsername: requiredText("Equifax username", 200),
+    equifaxPassword: yup
+      .string()
+      .required("Please provide your Equifax password")
+      .max(200, "Equifax password is too long"),
+    transunionUsername: requiredText("TransUnion username", 200),
+    transunionPassword: yup
+      .string()
+      .required("Please provide your TransUnion password")
+      .max(200, "TransUnion password is too long"),
+    experianUsername: requiredText("Experian username", 200),
+    experianPassword: yup
+      .string()
+      .required("Please provide your Experian password")
+      .max(200, "Experian password is too long"),
     interests: yup
       .array()
       .of(yup.string().oneOf([...INTAKE_INTERESTS]).required())

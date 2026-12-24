@@ -17,6 +17,12 @@ export type IntakeFormValues = {
   creditMonitoringUsername: string;
   creditMonitoringPassword: string;
   ssn: string;
+  equifaxUsername: string;
+  equifaxPassword: string;
+  transunionUsername: string;
+  transunionPassword: string;
+  experianUsername: string;
+  experianPassword: string;
   interests: IntakeInterest[];
   referredBy: string;
   /** Honeypot: stays empty for real people */

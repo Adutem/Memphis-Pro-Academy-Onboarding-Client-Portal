@@ -12,7 +12,9 @@ export const buildIntakeFormData = (values: IntakeFormValues): FormData => {
     else formData.append(key, typeof value === "string" ? value.trim() : String(value));
   }
   // Passwords may start or end with a space, so send the raw value instead of the trimmed one
-  formData.set("creditMonitoringPassword", values.creditMonitoringPassword);
+  for (const key of ["creditMonitoringPassword", "equifaxPassword", "transunionPassword", "experianPassword"] as const) {
+    formData.set(key, values[key]);
+  }
 
   for (const field of documentFields) {
     values[field].forEach((file) => formData.append(field, file, file.name));
