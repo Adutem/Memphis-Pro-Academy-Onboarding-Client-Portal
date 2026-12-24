@@ -60,6 +60,13 @@ export type BureauKey = keyof typeof BUREAU_LOGINS;
 /** Page copy lives here so it can be edited without touching components. */
 export const INTAKE_COPY = {
   brand: "Memphis Pro Academy",
+  contact: {
+    email: "info@memphisproacademy.com",
+    phoneDisplay: "(901) 502-2500",
+    phoneHref: "tel:+19015022500",
+    addressLines: ["3292 Winbrook Dr", "Memphis, TN 38116"],
+    addressMapUrl: "https://www.google.com/maps/search/?api=1&query=3292+Winbrook+Dr+Memphis+TN+38116",
+  },
   heroText:
     "From homeownership to entrepreneurship, Memphis Pro Academy provides personalized financial education, strategic guidance, and readiness planning to help you move forward with clarity and confidence.",
   heroPoints: ["Financial Strategy", "Homebuyer Readiness", "Business Readiness", "Credit Education", "Financial Education"],
