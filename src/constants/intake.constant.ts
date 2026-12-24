@@ -1,4 +1,4 @@
-export const INTAKE_INTERESTS = ["House", "Funding", "Credit Rebuilt", "Car"] as const;
+export const INTAKE_INTERESTS = ["House", "Funding", "Car", "Credit Rebuilt"] as const;
 
 export const INTAKE_INTEREST_OPTIONS = INTAKE_INTERESTS.map((value) => ({
   label: value,

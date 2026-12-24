@@ -1,4 +1,4 @@
-import { useState, type ChangeEventHandler, type FocusEventHandler } from "react";
+import { useState, type ChangeEventHandler, type FocusEventHandler, type HTMLAttributes } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { fieldInputClassName, fieldVariants } from "./field.styles";
@@ -13,6 +13,7 @@ export type PasswordInputProps = {
   error?: boolean;
   maxLength?: number;
   autoComplete?: string;
+  inputMode?: HTMLAttributes<HTMLInputElement>["inputMode"];
   size?: "sm" | "md" | "lg";
   className?: string;
 };
@@ -28,6 +29,7 @@ export const PasswordInput = ({
   error = false,
   maxLength,
   autoComplete = "off",
+  inputMode,
   size,
   className,
 }: PasswordInputProps) => {
@@ -46,6 +48,7 @@ export const PasswordInput = ({
         disabled={disabled}
         maxLength={maxLength}
         autoComplete={autoComplete}
+        inputMode={inputMode}
         aria-invalid={error}
         className={fieldInputClassName}
       />

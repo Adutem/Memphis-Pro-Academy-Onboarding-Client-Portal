@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from "react";
+import type { ChangeEvent, HTMLAttributes, ReactNode } from "react";
 import { getIn, type FormikProps } from "formik";
 import { CircleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -27,6 +27,7 @@ interface FormGroupProps {
   options?: CheckboxOption[]; // checkbox-group
   autoComplete?: string;
   inputMode?: HTMLAttributes<HTMLInputElement>["inputMode"];
+  digitsOnly?: boolean; // strips everything but digits as the person types
   hint?: ReactNode;
   containerClassName?: string;
 }
@@ -44,6 +45,7 @@ export const FormGroup = ({
   options = [],
   autoComplete,
   inputMode,
+  digitsOnly,
   hint,
   containerClassName,
 }: FormGroupProps) => {
@@ -53,6 +55,9 @@ export const FormGroup = ({
   const rawError = getIn(validation.errors, name);
   const errorMessage = touched && typeof rawError === "string" ? rawError : undefined;
   const hasError = !!errorMessage;
+  const handleTextChange = digitsOnly
+    ? (event: ChangeEvent<HTMLInputElement>) => validation.setFieldValue(name, event.target.value.replace(/\D/g, ""))
+    : validation.handleChange;
   const markTouched = () => validation.setFieldTouched(name, true, false);
 
   const renderControl = () => {
@@ -62,13 +67,14 @@ export const FormGroup = ({
           <PasswordInput
             name={name}
             value={String(value)}
-            onChange={validation.handleChange}
+            onChange={handleTextChange}
             onBlur={validation.handleBlur}
             placeholder={placeholder}
             disabled={disabled}
             error={hasError}
             maxLength={maxLength}
             autoComplete={autoComplete}
+            inputMode={inputMode}
             size={size}
           />
         );
@@ -113,7 +119,7 @@ export const FormGroup = ({
             name={name}
             type={type}
             value={String(value)}
-            onChange={validation.handleChange}
+            onChange={handleTextChange}
             onBlur={validation.handleBlur}
             placeholder={placeholder}
             disabled={disabled}

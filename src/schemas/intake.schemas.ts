@@ -62,7 +62,11 @@ export const intakeSchema: yup.ObjectSchema<IntakeFormValues> = yup
       .string()
       .required("Please provide your credit monitoring password")
       .max(200, "Credit monitoring password is too long"),
-    ssn: requiredText("SSN", 30),
+    ssn: yup
+      .string()
+      .trim()
+      .required("Please provide the last 4 digits of your SSN")
+      .matches(/^\d{4}$/, "Enter the last 4 digits of your SSN"),
     interests: yup
       .array()
       .of(yup.string().oneOf([...INTAKE_INTERESTS]).required())
