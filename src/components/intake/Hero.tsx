@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-bg.jpg";
 import { buttonVariants } from "@/components/form";
 import { config } from "@/config";
@@ -54,7 +54,7 @@ export const Hero = () => (
             )}
           >
             Start your file
-            <ArrowRight />
+            <ArrowDown />
           </a>
           {config.bookingUrl && (
             <a
